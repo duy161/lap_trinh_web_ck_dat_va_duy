@@ -14,7 +14,7 @@ ul{
     display: flex;
     gap: 20px;
 }
-nav a{
+a{
     text-decoration: none;
     color: black;
 }
@@ -42,9 +42,52 @@ main{
     margin-top: 10px;
 }
 #main_inner{
-    border: 1px solid black;
+    /* border: 1px solid black; */
     padding: 10px;
     border-radius: 10px;
-    width: 80%;
+    width: 70%;
     display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+#create_new_post{
+    display: flex;
+    /* justify-content: center; */
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    border: 1px solid black;
+}
+#new_post_area{
+
+}
+#content_bar{
+    width: 100%;
+    /* min-width: 70%; */
+    height: 2em;
+    border-radius: 20px;
+    padding: 5px 15px;
+    border: 1px solid black;
+}
+.new_post{
+    border-radius: 20px;
+    border: 1px solid black;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+}
+.avatar_kem_ten{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.user_name{
+    display: inline;
 }

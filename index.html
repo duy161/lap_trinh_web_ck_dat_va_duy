@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang chủ</title>
+    <title>Home</title>
     <link rel="stylesheet" href="css/common.css">
 </head>
 <body>
@@ -12,10 +12,10 @@
             <!-- thanh tìm kiếm -->
             <input type="text" id="search_bar" placeholder="Search bar">
         </div>
-        <nav>seed
+        <nav>
             <ul>
-                <li><a href="">ĐẠT ĐẸP TRAI HƠN DUY HIHI</a></li>
-                <li><a href="">Bạn bè</a></li>
+                <li><a href="">Home</a></li>
+                <li><a href="">Friends</a></li>
             </ul>
         </nav>
         <a href="#">
@@ -25,12 +25,22 @@
     </header>
     <main>
         <div id="main_inner">
-            <section>
+            <section id="create_new_post">
                 <a href="#">
                     <!-- avatar -->
                     <span id="avatar">DND</span>
                 </a>
-                <input type="text" placeholder="What do you think?">
+                <input type="text" id="content_bar" placeholder="What do you think?">
+            </section>
+            <section id="new_post_area">
+                <div class="new_post">
+                    <a href="#" class="avatar_kem_ten">
+                        <!-- avatar -->
+                        <span id="avatar">DND</span>
+                        <span class="username">User name</span>
+                    </a>
+                    <p>Hello, world! Im a user.</p>
+                </div>
             </section>
         </div>
     </main>
