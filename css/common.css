@@ -6,14 +6,15 @@ header{
     justify-content: space-between;
     align-items: center;
     border: 1px solid black;
-    padding: 20px;
+    padding: 10px 20px;
+    position: sticky;
 }
 ul{
     list-style-type: none;
     display: flex;
     gap: 20px;
 }
-a{
+nav a{
     text-decoration: none;
     color: black;
 }
@@ -29,9 +30,21 @@ a{
     justify-content: center;
     align-items: center;
     border-radius: 50%;
-    width: 50px;
-    height: 50px;
+    width: 40px;
+    height: 40px;
     background-color: blue;
     color: white;
     cursor: pointer;
+}
+main{
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+#main_inner{
+    border: 1px solid black;
+    padding: 10px;
+    border-radius: 10px;
+    width: 80%;
+    display: flex;
 }
