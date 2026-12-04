@@ -1,5 +1,6 @@
 // Danh sach nguoi dung
 const danhSachNguoiDung ={
+    admin : "123",
     user1 : "123",
     user2 : "456",
     user3 : "789"
@@ -18,9 +19,9 @@ dangNhap.addEventListener("click",()=>{
 
     // kiem tra ten dang nhap va mat khau
     if (Object.hasOwn(danhSachNguoiDung, tenDangNhap) && danhSachNguoiDung[tenDangNhap] === matKhau){
-        thongBao.textContent = "Dang nhap thanh cong";
+        thongBao.textContent = "Log in successfuly.";
     }
     else{
-        thongBao.textContent = "Sai mat khau hoac ten nguoi dung";
+        thongBao.textContent = "User name or password is incorrect.";
     }
 })
