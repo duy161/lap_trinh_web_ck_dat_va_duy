@@ -1,0 +1,109 @@
+main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+#main_inner, #saved_inner{
+    padding: 10px;
+    border-radius: 10px;
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border: 1px solid black;
+}
+
+#title{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#tools{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#search{
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid black;
+}
+
+#category, #sort{
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid black;
+    background-color: white;
+}
+
+#share{
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid blue;
+    background-color: blue;
+    color: white;
+    cursor: pointer;
+}
+
+h2{
+    color: blue;
+}
+
+#saved_title{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#saved_list{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#saved_items{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+/* #list{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#items{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid black;
+}
+
+.item button{
+    padding: 8px 15px;
+    border-radius: 10px;
+    border: 1px solid blue;
+    background-color: white;
+    color: blue;
+    cursor: pointer;
+}
+
+.item button:hover{
+    background-color: blue;
+    color: white;
+}
+ */

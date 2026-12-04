@@ -18,7 +18,7 @@
         <ul>
             <li><a href="../index.html">Home</a></li>
             <li><a href="friends.html">Friends</a></li>
-            <li><a href="resources.html">Resources</a></li>
+            <li><a href="resources.html">Resources & Saved</a></li>
         </ul>
     </nav>
 
@@ -28,11 +28,41 @@
     </a>
     </header>
     <main>
-        <div id="main">
+        <div id="main_inner">
             <section id="title">
-            <h2>Resource Library</h2>
-            <p>Share and find learning materials.</p>
-        </section>
+                <h2>Resource Library</h2>
+                <p>Share and find learning materials.</p>
+            </section>
+            <section id="tools">
+                <input type="text" id="search" placeholder="Search resources...">
+                <select id="category">
+                    <option value="">All categories</option>
+                    <option value="HTML">HTML</option>
+                    <option value="CSS">CSS</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="C++">C++</option>
+                </select>
+                <select id="sort">
+                    <option value="newest">Newest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="popular">Most popular</option>
+                </select>
+                <button id="share">+ Share</button>
+            </section>
+            <section id="list">
+                <h2>All Resources</h2>
+                <div id="items"></div>
+            </section>
+        </div>
+
+        <div id="saved_inner">
+            <section id="saved_title">
+                <h2>Saved</h2>
+                <p>Your saved learning materials.</p>
+            </section>
+            <section id="saved_list">
+                <div id="saved_items"></div>
+            </section>
         </div>
     </main>
 </body>
