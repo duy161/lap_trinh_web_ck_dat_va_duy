@@ -31,19 +31,27 @@
                     <!-- avatar -->
                     <span id="avatar">DND</span>
                 </a>
-                <input type="text" id="content_bar" placeholder="What do you think?">
+                <div id="composer">
+                    <textarea type="text" id="content_bar" placeholder="What do you think?"></textarea>
+                    <div id="action">
+                        <input type="file" id="file" accept="image/*">
+                        <button type="submit" id="post_button">Đăng</button>
+                    </div>
+                </div>
             </section>
             <section id="new_post_area">
-                <div class="new_post">
-                    <a href="#" class="avatar_kem_ten">
+                <!-- <div class="new_post">
+                    <a href="#" class="avatar_kem_ten"> -->
                         <!-- avatar -->
-                        <span id="avatar">DND</span>
+                        <!-- <span id="avatar">DND</span>
                         <span class="username">User name</span>
                     </a>
                     <p>Hello, world! Im a user.</p>
-                </div>
+                </div> -->
             </section>
         </div>
     </main>
+
+    <script type="text/javascript" src="js/common.js"></script>
 </body>
 </html>

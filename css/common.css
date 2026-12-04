@@ -62,15 +62,19 @@ main{
     border: 1px solid black;
 }
 #new_post_area{
-
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 #content_bar{
-    width: 100%;
-    /* min-width: 70%; */
-    height: 2em;
-    border-radius: 20px;
-    padding: 5px 15px;
-    border: 1px solid black;
+    width: 90%;
+    height: 12px;
+    border-radius: 10px;
+    padding: 5px;
+    border: 0;
+    outline: 0;
+    resize: none;
+    overflow-y: hidden;
 }
 .new_post{
     border-radius: 20px;
@@ -90,4 +94,23 @@ main{
 }
 .user_name{
     display: inline;
+}
+#action{
+    display: none;
+}
+#composer{
+    border: 1px solid black;
+    width: 100%;
+    padding: 10px;
+    box-sizing: content-box;
+    border-radius: 10px;
+    gap: 10px;
+}
+#create_new_post.expanded textarea{
+    width: 90%;
+    height: 100px;
+}
+#create_new_post.expanded #action{
+    display: flex;
+    align-items: center;
 }
