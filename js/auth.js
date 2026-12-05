@@ -1,6 +1,6 @@
 // Danh sach nguoi dung
 const danhSachNguoiDung ={
-    admin : "123",
+    admin : "dnd",
     user1 : "123",
     user2 : "456",
     user3 : "789"
@@ -19,7 +19,10 @@ dangNhap.addEventListener("click",()=>{
 
     // kiem tra ten dang nhap va mat khau
     if (Object.hasOwn(danhSachNguoiDung, tenDangNhap) && danhSachNguoiDung[tenDangNhap] === matKhau){
-        thongBao.textContent = "Log in successfuly.";
+        // Khi tên và mk đúng thì chuyển sang index.html
+        localStorage.setItem("nguoiDungHienTai", tenDangNhap)
+        window.location.href = "index.html";
+
     }
     else{
         thongBao.textContent = "User name or password is incorrect.";

@@ -1,3 +1,16 @@
+let tenDangNhap = localStorage.getItem("nguoiDungHienTai");
+
+if (tenDangNhap){
+    const anhDaiDien = document.querySelectorAll(".avatar");
+    
+    anhDaiDien.forEach(function(element) {
+    element.textContent = tenDangNhap;
+});
+}
+else{
+    window.location.href = "login.html";
+}
+
 const taoBaiVietMoi = document.getElementById("create_new_post");
 const noiDung = document.getElementById("content_bar");
 
@@ -33,8 +46,8 @@ nutDang.addEventListener("click", ()=>{
     vungBaiVietMoi.innerHTML += `
         <div class="new_post">
             <a href="#" class="avatar_kem_ten">
-                <span id="avatar">DND</span>
-                <span class="username">User name</span>
+                <span class="avatar">${tenDangNhap}</span>
+                <span class="username">${tenDangNhap}</span>
             </a>
         </div> 
     `

@@ -25,7 +25,7 @@ a{
     border: 1px solid black;
 
 }
-#avatar{
+.avatar{
     display: flex;
     justify-content: center;
     align-items: center;
