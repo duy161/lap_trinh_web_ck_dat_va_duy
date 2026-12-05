@@ -123,3 +123,15 @@ main{
     box-sizing: border-box;
     padding: 0 20px;
 }
+.action{
+    display: flex;
+    gap: 20px;
+    flex-wrap: nowrap;
+    height: 2em;
+}
+.action button{
+    width: 100%;
+    background-color: white;
+    border: 1px solid black;
+    cursor: pointer;
+}

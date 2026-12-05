@@ -65,7 +65,15 @@ nutDang.addEventListener("click", ()=>{
         document.getElementById("file").value = "";
     ;
     }
-    
 
+    // Thêm phần tương tác cho bài viết
+    baiVietMoi.innerHTML += `
+        <div class="action">
+            <button class="like">Like</button>
+            <button class="comment">Comment</button>
+            <button class="share">Share</button>
+            <button class="save">Save</button>
+        </div>
+    `
 
 })
