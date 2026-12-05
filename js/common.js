@@ -21,19 +21,51 @@ nutDang.addEventListener("click", ()=>{
     // ngăn tải lại trang ngay sau khi bấm nút
     event.preventDefault();
     
-    // chỉ đăng được khi một trong hai nội dung hoặc tệp đính kèm có giá trị
+    // Trường hợp cả nội dung và tệp đính kèm đều trống thì không đăng bài
+    if (!noiDung && !tepDinhKem) {
+        return;
+    }
+    
     const tepDinhKem = document.getElementById("file").files[0];
     const vungBaiVietMoi = document.getElementById("new_post_area");
 
+    // Tạo một bài đăng chưa có nội dung
     vungBaiVietMoi.innerHTML += `
         <div class="new_post">
             <a href="#" class="avatar_kem_ten">
                 <span id="avatar">DND</span>
                 <span class="username">User name</span>
             </a>
-            <p>${noiDung.value}</p>
-            <p>${tepDinhKem.name}</p>
         </div> 
     `
+
+    // Chỉ vào bài viết cuối cùng
+    const baiVietMoi = vungBaiVietMoi.lastElementChild;
+
+    // Nếu có văn bản thì thêm văn bản
+    if (noiDung){
+        baiVietMoi.innerHTML += `
+            <p>${noiDung.value}</p>
+        `;
+        // xoá giá trị sau khi đăng
+        noiDung.value= "";
+    }
+
+    // nếu có tài liệu thì thêm tài liệu
+    if (tepDinhKem) {
+        baiVietMoi.innerHTML += `
+            <div class="document_area">
+                <img src="image/pdf.webp" alt="pdf_image">
+                <div>
+                    <p>${tepDinhKem.name}<p>
+                </div>
+            </div>
+            `;
+        // xoá giá trị sau khi đăng
+        document.getElementById("file").value = "";
+    ;
+    }
+    
+
 
 })
