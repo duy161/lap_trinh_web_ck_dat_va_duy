@@ -1,3 +1,13 @@
+// Lấy tên người dùng hiện tại
+let tenDangNhap = localStorage.getItem("nguoiDungHienTai");
+
+// Kiểm tra đăng nhập
+if (tenDangNhap) {
+    document.getElementById("avatar").textContent = tenDangNhap;
+}
+else {
+    window.location.href = "../login.html";
+}
 
 // Lấy danh sách tài nguyên từ Local Storage
 let danhSachTaiNguyen = getData("resources");
@@ -26,6 +36,7 @@ function hienThiTaiNguyen(danhSach) {
                 <p>Danh mục: ${taiNguyen.danhMuc}</p>
                 <p>Người đăng: ${taiNguyen.nguoiDang}</p>
                 <p>Lượt lưu: ${taiNguyen.luotLuu}</p>
+                <button onclick="xoaTaiNguyen(${taiNguyen.id})">Xóa</button>
             </div>
         `;
     });
@@ -120,3 +131,17 @@ chonSapXep.addEventListener("change", locVaHienThi);
 
 // Hiển thị tài nguyên khi mở trang
 locVaHienThi();
+
+function xoaTaiNguyen(id) {
+    const xacNhan = confirm("Bạn có chắc chắn muốn xóa tài nguyên này không?");
+
+    if (xacNhan) {
+        danhSachTaiNguyen = danhSachTaiNguyen.filter(function(taiNguyen) {
+            return taiNguyen.id !== id;
+        });
+
+        saveData("resources", danhSachTaiNguyen);
+
+        locVaHienThi();
+    }
+}
