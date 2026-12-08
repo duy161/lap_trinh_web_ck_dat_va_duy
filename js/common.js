@@ -34,12 +34,12 @@ nutDang.addEventListener("click", ()=>{
     // ngăn tải lại trang ngay sau khi bấm nút
     event.preventDefault();
     
+    const tepDinhKem = document.getElementById("file").files[0];
     // Trường hợp cả nội dung và tệp đính kèm đều trống thì không đăng bài
-    if (!noiDung && !tepDinhKem) {
+    if (noiDung.value.trim() == "" && !tepDinhKem) {
         return;
     }
     
-    const tepDinhKem = document.getElementById("file").files[0];
     const vungBaiVietMoi = document.getElementById("new_post_area");
 
     // Tạo một bài đăng chưa có nội dung
@@ -61,23 +61,27 @@ nutDang.addEventListener("click", ()=>{
             <p>${noiDung.value}</p>
         `;
         // xoá giá trị sau khi đăng
-        noiDung.value= "";
+        noiDung.value = "";
     }
-
+    const fileURL = URL.createObjectURL(tepDinhKem); // Tạo URL tạm
+    
     // nếu có tài liệu thì thêm tài liệu
     if (tepDinhKem) {
         baiVietMoi.innerHTML += `
             <div class="document_area">
                 <img src="image/pdf.webp" alt="pdf_image">
                 <div>
-                    <p>${tepDinhKem.name}<p>
+                    <a href="${fileURL}" target="_blank">${tepDinhKem.name}</a>
                 </div>
             </div>
             `;
+
         // xoá giá trị sau khi đăng
         document.getElementById("file").value = "";
     ;
     }
+    // Thoát chế độ mở rộng sau khi đăng bài
+    taoBaiVietMoi.classList.remove("expanded");
 
     // Thêm phần tương tác cho bài viết
     baiVietMoi.innerHTML += `

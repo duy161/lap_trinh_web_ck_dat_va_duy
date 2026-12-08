@@ -9,10 +9,15 @@ header{
     padding: 10px 20px;
     position: sticky;
 }
-ul{
+nav ul{
     list-style-type: none;
     display: flex;
     gap: 20px;
+}
+nav ul li{
+    border: 1px solid black;
+    padding: 5px 10px;
+    border-radius: 10px;
 }
 a{
     text-decoration: none;
@@ -34,6 +39,7 @@ a{
     height: 40px;
     background-color: blue;
     color: white;
+    font-size: 12px;
     cursor: pointer;
 }
 main{
@@ -74,7 +80,7 @@ main{
     border: 0;
     outline: 0;
     resize: none;
-    overflow-y: hidden;
+    overflow-y: hidden; /* Ẩn thanh lướt xuống */
 }
 .new_post{
     border-radius: 20px;
