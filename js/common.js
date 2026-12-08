@@ -35,8 +35,14 @@ nutDang.addEventListener("click", ()=>{
     event.preventDefault();
     
     const tepDinhKem = document.getElementById("file").files[0];
+    const tenNhan = document.getElementById("post_type").value;
     // Trường hợp cả nội dung và tệp đính kèm đều trống thì không đăng bài
     if (noiDung.value.trim() == "" && !tepDinhKem) {
+        alert("Vui lòng nhập nội dung hoặc chọn tệp đính kèm");
+        return;
+    }
+    else if (tenNhan == ""){
+        alert("Vui lòng chọn loại bài viết");
         return;
     }
     
@@ -49,8 +55,10 @@ nutDang.addEventListener("click", ()=>{
                 <span class="avatar">${tenDangNhap}</span>
                 <span class="username">${tenDangNhap}</span>
             </a>
+            <span class="post_type">${tenNhan}</span>
         </div> 
     `
+    document.getElementById("post_type").value = "";
 
     // Chỉ vào bài viết cuối cùng
     const baiVietMoi = vungBaiVietMoi.lastElementChild;
