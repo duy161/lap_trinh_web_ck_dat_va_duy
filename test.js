@@ -1,7 +1,6 @@
 let mangSoLuongBaiDang = [];
 
 // test lưu bài đăng bằng object
-
 let soThuTu = mangSoLuongBaiDang.length + 1;
 const baiDangMoi = {
     id: soThuTu,
