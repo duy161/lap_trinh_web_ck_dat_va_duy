@@ -130,22 +130,54 @@ main{
     box-sizing: border-box;
     padding: 0 20px;
 }
-.action{
-    display: flex;
+#action{
+    display: none;
     gap: 20px;
-    flex-wrap: nowrap;
     height: 2em;
     width: 100%;
+    justify-content: space-between;
 }
-.action button{
-    width: 100%;
+#action select{
+    width: 200px;
+    height: 100%;
+    text-align: center;
+}
+#action #post_button{
+    width: 100px;
+    height: 100%;
+    border-radius: 10px;
+    background-color: blue;
+    color: white;
+    border: 0;
+    cursor: pointer;
+}
+
+#action #cancel_button{
+    width: 100px;
+    height: 100%;
+    border-radius: 10px;
     background-color: white;
     border: 1px solid black;
     cursor: pointer;
 }
+
 .post_type{
     border: 1px solid black;
     font-size: 10px;
     border-radius: 10px;
     padding: 2px 5px;
+}
+.action button{
+    border: 1px solid black;
+    border-radius: 5px;
+    background-color: white;
+    cursor: pointer;
+}
+.action button:hover{
+    background-color: lightgray;
+}
+.action img{
+    padding-top: 5px;
+    height: 20px;
+    width: 25px;
 }

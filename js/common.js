@@ -13,17 +13,19 @@ else{
 
 const taoBaiVietMoi = document.getElementById("create_new_post");
 const noiDung = document.getElementById("content_bar");
+const thanhHoatDong = document.getElementById("action");
 
 // Khi bấm vào thanh tạo nội dung thì nó mở rộng
-noiDung.addEventListener("focus", ()=>{
+noiDung.addEventListener("click", ()=>{
     taoBaiVietMoi.classList.add("expanded");
+    thanhHoatDong.classList.display = "flex";
 })
 
-// Thu nhỏ khi bấm ra chỗ khác
-document.addEventListener("click", (event) => {
-  if (!taoBaiVietMoi.contains(event.target)) {
+const nutHuy = document.getElementById("cancel_button");
+
+nutHuy.addEventListener("click", ()=>{
     taoBaiVietMoi.classList.remove("expanded");
-  }
+    thanhHoatDong.classList.display = "none";
 });
 
 // Hiển thị bài viết mới
@@ -31,15 +33,19 @@ const nutDang = document.getElementById("post_button");
 
 nutDang.addEventListener("click", ()=>{
     
-    // ngăn tải lại trang ngay sau khi bấm nút
-    event.preventDefault();
-    
     const tepDinhKem = document.getElementById("file").files[0];
     const tenNhan = document.getElementById("post_type").value;
     // Trường hợp cả nội dung và tệp đính kèm đều trống thì không đăng bài
     if (noiDung.value.trim() == "" && !tepDinhKem) {
         alert("Vui lòng nhập nội dung hoặc chọn tệp đính kèm");
         return;
+    }
+    else if (tepDinhKem){
+        const duoiTep = tepDinhKem.name.split('.').pop();
+        if (duoiTep !== "html" && duoiTep !== "css" && duoiTep !== "js") {
+            alert("Chỉ hỗ trợ tệp HTML, CSS và JS.");
+            return;
+        }
     }
     else if (tenNhan == ""){
         alert("Vui lòng chọn loại bài viết");
@@ -71,10 +77,10 @@ nutDang.addEventListener("click", ()=>{
         // xoá giá trị sau khi đăng
         noiDung.value = "";
     }
-    const fileURL = URL.createObjectURL(tepDinhKem); // Tạo URL tạm
     
     // nếu có tài liệu thì thêm tài liệu
     if (tepDinhKem) {
+        const fileURL = URL.createObjectURL(tepDinhKem); // Tạo URL tạm
         baiVietMoi.innerHTML += `
             <div class="document_area">
                 <img src="image/pdf.webp" alt="pdf_image">
@@ -83,21 +89,28 @@ nutDang.addEventListener("click", ()=>{
                 </div>
             </div>
             `;
-
         // xoá giá trị sau khi đăng
         document.getElementById("file").value = "";
-    ;
-    }
+    };
+
     // Thoát chế độ mở rộng sau khi đăng bài
     taoBaiVietMoi.classList.remove("expanded");
 
     // Thêm phần tương tác cho bài viết
     baiVietMoi.innerHTML += `
         <div class="action">
-            <button class="like">Like</button>
-            <button class="comment">Comment</button>
-            <button class="share">Share</button>
-            <button class="save">Save</button>
+            <button class="like">
+                <img src="image/like.svg" alt="like_image">
+            </button>
+            <button class="comment">
+                <img src="image/comment.svg" alt="comment_image">
+            </button>
+            <button class="share">
+                <img src="image/share.svg" alt="share_image">
+            </button>
+            <button class="save">
+                <img src="image/save.svg" alt="save_image">
+            </button>
         </div>
     `
 
