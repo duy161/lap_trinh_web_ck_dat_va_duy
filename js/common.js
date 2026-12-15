@@ -54,6 +54,9 @@ nutDang.addEventListener("click", ()=>{
     
     const vungBaiVietMoi = document.getElementById("new_post_area");
 
+    // Lấy danh sách bài viết từ localStorage
+    let danhSachBaiViet = getData("posts");
+
     // Tạo một bài đăng chưa có nội dung
     vungBaiVietMoi.innerHTML += `
         <div class="new_post">
@@ -68,6 +71,16 @@ nutDang.addEventListener("click", ()=>{
 
     // Chỉ vào bài viết cuối cùng
     const baiVietMoi = vungBaiVietMoi.lastElementChild;
+
+// Tạo một bài viết mới và lưu vào danh sách bài viết
+    const baiViet = {
+    id: Date.now(),
+    nguoiDang: tenDangNhap,
+    noiDung: noiDung.value.trim(),
+    danhMuc: tenNhan,
+};
+    danhSachBaiViet.push(baiViet);
+    saveData("posts", danhSachBaiViet);
 
     // Nếu có văn bản thì thêm văn bản
     if (noiDung){

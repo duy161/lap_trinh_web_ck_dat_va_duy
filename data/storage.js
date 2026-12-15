@@ -1,9 +1,14 @@
-// Lấy dữ liệu từ localStorage
+
 function getData(key) {
-    return JSON.parse(localStorage.getItem(key)) || [];
+    let data = localStorage.getItem(key);
+
+    if (data == null) {
+        return [];
+    }
+
+    return JSON.parse(data);
 }
 
-// Lưu dữ liệu vào localStorage
 function saveData(key, data) {
     localStorage.setItem(key, JSON.stringify(data));
 }
