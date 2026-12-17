@@ -78,6 +78,7 @@ nutDang.addEventListener("click", ()=>{
     nguoiDang: tenDangNhap,
     noiDung: noiDung.value.trim(),
     danhMuc: tenNhan,
+    tenFile: tepDinhKem ? tepDinhKem.name : ""
 };
     danhSachBaiViet.push(baiViet);
     saveData("posts", danhSachBaiViet);
@@ -125,6 +126,7 @@ nutDang.addEventListener("click", ()=>{
                 <img src="image/save.svg" alt="save_image">
             </button>
         </div>
-    `
-
+    `;
+    // Gắn chức năng cho các nút tương tác
+    ganSuKienTuongTac(baiVietMoi, baiViet);
 })
