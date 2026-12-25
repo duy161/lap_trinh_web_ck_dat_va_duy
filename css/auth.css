@@ -6,17 +6,25 @@ body {
   min-height: 100vh;
   display: grid;
   place-items: center;
+  background-color: #F3EBDD;
 }
 #khung{
-    border: 1px solid black;
-    width: 300px;
+    /* border: 1px solid #0369A1; */
+    min-width: 300px;
+    height: auto;
     margin: 10px auto;
-    padding: 10px;
+    padding: 30px 20px;
+    border-radius: 30px;
+    background-color: white;
 }
 h1{
-    border-bottom: 1px solid black;
+    border-bottom: 1px solid #013230;
     margin-bottom: 10px;
     text-align: center;
+    height: 50px;
+    font-size: 40px;
+    color: #013230;
+    user-select: none;
 }
 form{
     display: flex;
@@ -24,15 +32,28 @@ form{
     gap: 10px;
 }
 input{
-    height: 2em;
-    border: 1px solid black;
-    padding: 5px 10px;
+    height: 30px;
+    border: 1px solid #8f959e;
+    padding: 8px 15px;
+    border-radius: 10px;
+    line-height: 1.5;
 }
 #log_in{
     height: 3em;
-    background-color: blue;
+    background-color: #013230;
     color: white;
+    border-radius: 30px;
+    border: 0;
+    cursor: pointer;
+}
+#log_in:hover{
+    background-color: #16a34a;
 }
 #thong_bao{
-    color: red;
+    display: none;
+    /* background-color: #f4d6d2; */
+    font-size: 12px;
+    color: #691911;
+    /* padding: 5px; */
+    /* border: 1px solid #691911; */
 }

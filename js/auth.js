@@ -25,6 +25,7 @@ dangNhap.addEventListener("click",()=>{
 
     }
     else{
+        thongBao.style.display = "flex";
         thongBao.textContent = "User name or password is incorrect.";
     }
 })
