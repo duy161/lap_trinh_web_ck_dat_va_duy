@@ -26,10 +26,6 @@
     <main>
         <div id="main_inner">
             <section id="create_new_post">
-                <a href="#">
-                    <!-- avatar -->
-                    <span class="avatar"></span>
-                </a>
                 <div id="composer">
                     <textarea id="content_bar" placeholder="What do you think?"></textarea>
                     <div id="action">
@@ -40,8 +36,10 @@
                             <option value="CSS">CSS</option>
                             <option value="JS">JS</option>
                         </select>
-                        <button type="submit" id="post_button">Post</button>
-                        <button id="cancel_button">Cancel</button>
+                        <div id="post_cancel">
+                            <button type="submit" id="post_button">Post</button>
+                            <button id="cancel_button">Cancel</button>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -51,7 +49,7 @@
     </main>
     
     <script type="text/javascript" src="data/storage.js"></script>
-    <script type="text/javascript" src="js/interaction.js"></script>
+    <!-- <script type="text/javascript" src="js/interaction.js"></script> -->
     <script type="text/javascript" src="js/common.js"></script>
     
 </body>
