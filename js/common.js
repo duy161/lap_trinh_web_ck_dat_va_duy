@@ -149,8 +149,11 @@ function taoThe(bv){
             }
         }),
 
-        document.createElement("br"),
+        taoNut("Report", () => {
+            baoCaoBaiViet(bv.id);
+        }),
 
+        document.createElement("br"),
     );
 
     bv.comment.forEach(c => {
