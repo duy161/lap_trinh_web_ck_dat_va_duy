@@ -16,6 +16,7 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="pages/friends.html">Friends</a></li>
                 <li><a href="pages/resources.html">Resources & Saved</a></li>
+                <li id="admin_link" style="display: none;"><a href="pages/admin.html">Admin</a></li>
             </ul>
         </nav>
         <a href="#">
@@ -49,8 +50,13 @@
     </main>
     
     <script type="text/javascript" src="data/storage.js"></script>
-    <!-- <script type="text/javascript" src="js/interaction.js"></script> -->
     <script type="text/javascript" src="js/common.js"></script>
-    
+    <script type="text/javascript" src="js/report.js"></script>
+
+    <script>
+        if (localStorage.getItem("nguoiDungHienTai") === "admin") {
+            document.getElementById("admin_link").style.display = "block";
+            }
+    </script>
 </body>
 </html>

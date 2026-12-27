@@ -1,65 +1,154 @@
 let tenDangNhap = localStorage.getItem("nguoiDungHienTai");
 
-let avatar = document.getElementById("avatar");
+let avatar = document.querySelector(".avatar");
 
-if (tenDangNhap) {
+if (avatar) {
     avatar.textContent = tenDangNhap;
 }
 
-let danhSachBaiViet = getData("posts");
-let danhSachDaLuu = getData("saved_" + tenDangNhap);
+// Lấy dữ liệu bài viết
+let danhSach = JSON.parse(localStorage.getItem("danhSachBaiViet")) || [];
 
-// Lấy khu vực hiển thị bài viết đã lưu
+let oTimKiem = document.getElementById("search");
+let oDanhMuc = document.getElementById("category");
+let oSapXep = document.getElementById("sort");
+
+let khuVucTaiNguyen = document.getElementById("items");
 let khuVucDaLuu = document.getElementById("saved_items");
 
-// Hiển thị bài viết đã lưu
-function hienThiBaiVietDaLuu() {
-    khuVucDaLuu.innerHTML = "";
 
-    for (let i = 0; i < danhSachDaLuu.length; i++) {
+// Tạo thẻ bài viết
+function taoThe(baiViet) {
 
-        for (let j = 0; j < danhSachBaiViet.length; j++) {
+    let the = document.createElement("div");
+    the.className = "item";
 
-            if (danhSachBaiViet[j].id == danhSachDaLuu[i]) {
+    let nguoiDang = document.createElement("h3");
+    nguoiDang.textContent = baiViet.nguoiDang;
 
-                let baiVietLuu = document.createElement("div");
+    let danhMuc = document.createElement("p");
+    danhMuc.textContent = "Category: " + baiViet.nhan;
 
-                baiVietLuu.innerHTML = `
-                    <h3>${danhSachBaiViet[j].nguoiDang}</h3>
-                    <p>${danhSachBaiViet[j].noiDung}</p>
-                    <p>Danh mục: ${danhSachBaiViet[j].danhMuc}</p>
-                    <p>${danhSachBaiViet[j].tenFile || ""}</p>
-                `;
+    let noiDung = document.createElement("p");
+    noiDung.textContent = baiViet.noiDung || "";
 
-                khuVucDaLuu.appendChild(baiVietLuu);
-            }
-        }
+    let tep = document.createElement("p");
+
+    if (baiViet.tepDinhKem) {
+        tep.textContent = "Attachment: " + baiViet.tepDinhKem.ten;
     }
+
+    let thongTin = document.createElement("small");
+    thongTin.className = "post-info";
+    thongTin.textContent =
+        "Likes: " + baiViet.like.length +
+        " | Comments: " + baiViet.comment.length;
+
+    // Không tạo nút Save ở đây
+
+    the.append(
+        nguoiDang,
+        danhMuc,
+        noiDung,
+        tep,
+        thongTin
+    );
+
+    return the;
 }
 
-// Gọi hàm hiển thị
-hienThiBaiVietDaLuu();
 
-let danhSachTaiLieu = danhSachBaiViet.filter(function(baiViet) {
-    return baiViet.tenFile != "";
-});
+// Hiển thị Resource Library
+function hienThiTaiNguyen() {
 
-let khuVucTaiLieu = document.getElementById("items");
+    khuVucTaiNguyen.innerHTML = "";
 
-function hienThiTaiLieu() {
-    khuVucTaiLieu.innerHTML = "";
+    let tuKhoa = oTimKiem.value.toLowerCase().trim();
+    let danhMucChon = oDanhMuc.value;
+    let cachSapXep = oSapXep.value;
 
-    danhSachTaiLieu.forEach(function(baiViet) {
-        let taiLieu = document.createElement("div");
+    // Tìm kiếm và lọc
+    let ketQua = danhSach.filter(function (bv) {
 
-        taiLieu.innerHTML = `
-            <h3>${baiViet.tenFile}</h3>
-            <p>Người đăng: ${baiViet.nguoiDang}</p>
-            <p>Danh mục: ${baiViet.danhMuc}</p>
-        `;
+        let noiDung = (bv.noiDung || "").toLowerCase();
+        let nguoiDang = (bv.nguoiDang || "").toLowerCase();
+        let nhan = (bv.nhan || "").toLowerCase();
 
-        khuVucTaiLieu.appendChild(taiLieu);
+        let tenFile = "";
+
+        if (bv.tepDinhKem) {
+            tenFile = bv.tepDinhKem.ten.toLowerCase();
+        }
+
+        let dungTuKhoa =
+            noiDung.includes(tuKhoa) ||
+            nguoiDang.includes(tuKhoa) ||
+            nhan.includes(tuKhoa) ||
+            tenFile.includes(tuKhoa);
+
+        let dungDanhMuc =
+            danhMucChon === "" || bv.nhan === danhMucChon;
+
+        return dungTuKhoa && dungDanhMuc;
+    });
+
+    // Sắp xếp
+    if (cachSapXep === "newest") {
+        ketQua.sort((a, b) => Number(b.id) - Number(a.id));
+    }
+
+    if (cachSapXep === "oldest") {
+        ketQua.sort((a, b) => Number(a.id) - Number(b.id));
+    }
+
+    if (cachSapXep === "popular") {
+        ketQua.sort((a, b) => b.like.length - a.like.length);
+    }
+
+    // Hiển thị kết quả
+    if (ketQua.length === 0) {
+        khuVucTaiNguyen.textContent = "No resources found.";
+    }
+
+    ketQua.forEach(function (bv) {
+        khuVucTaiNguyen.appendChild(taoThe(bv));
     });
 }
 
-hienThiTaiLieu();
+
+// Hiển thị Saved
+function hienThiDaLuu() {
+
+    khuVucDaLuu.innerHTML = "";
+
+    let danhSachDaLuu = danhSach.filter(function (bv) {
+        return bv.save.includes(tenDangNhap);
+    });
+
+    if (danhSachDaLuu.length === 0) {
+        khuVucDaLuu.textContent = "You have not saved any resources.";
+    }
+
+    danhSachDaLuu.forEach(function (bv) {
+        khuVucDaLuu.appendChild(taoThe(bv));
+    });
+}
+
+
+// Hiển thị cả hai khu vực
+function hienThi() {
+
+    danhSach = JSON.parse(localStorage.getItem("danhSachBaiViet")) || [];
+
+    hienThiTaiNguyen();
+    hienThiDaLuu();
+}
+
+
+oTimKiem.addEventListener("input", hienThi);
+
+oDanhMuc.addEventListener("change", hienThi);
+
+oSapXep.addEventListener("change", hienThi);
+
+hienThi();

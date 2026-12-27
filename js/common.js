@@ -126,6 +126,10 @@ function taoThe(bv){
             } else {
                 bv.save.push(tenDangNhap);
             }
+        }),
+
+        taoNut("Report", () => {
+            baoCaoBaiViet(bv.id);
         })
     );
 

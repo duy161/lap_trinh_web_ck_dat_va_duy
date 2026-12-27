@@ -1,0 +1,77 @@
+body {
+    background-color: #F3EBDD;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    height: auto;
+    padding: 20px;
+    background-color: #F3EBDD;
+}
+
+#admin_inner {
+    width: 70%;
+    padding: 20px;
+    border-radius: 15px;
+    background-color: white;
+
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+#admin_title {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#admin_inner h2 {
+    color: #013230;
+}
+
+#report_list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.report_item {
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.report_item h3 {
+    color: #013230;
+}
+
+.report_item p {
+    color: #555;
+    overflow-wrap: anywhere;
+}
+
+.report_item button {
+    width: fit-content;
+    padding: 8px 15px;
+    border: 0;
+    border-radius: 8px;
+    background-color: #013230;
+    color: white;
+    cursor: pointer;
+}
+
+.report_item button:hover {
+    background-color: #17645f;
+}
+
+.empty_message {
+    color: #777;
+}

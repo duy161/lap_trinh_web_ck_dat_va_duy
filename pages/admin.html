@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin - DND</title>
+
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <header>
+        <div id="logo">DND</div>
+
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="friends.html">Friends</a></li>
+                <li><a href="resources.html">Resources & Saved</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </nav>
+
+        <a href="#">
+            <span class="avatar"></span>
+        </a>
+    </header>
+
+    <main>
+        <div id="admin_inner">
+
+            <section id="admin_title">
+                <h2>Admin Dashboard</h2>
+                <p>Manage reported posts.</p>
+            </section>
+
+            <section id="report_section">
+                <h2>Reported Posts</h2>
+
+                <div id="report_list"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="../data/storage.js"></script>
+    <script src="../js/moderation.js"></script>
+
+</body>
+</html>
