@@ -69,23 +69,39 @@ function luu(){
     localStorage.setItem("danhSachBaiViet", JSON.stringify(danhSach));
 }
 
-function taoPhanTu(loai, chu){
+function taoPhanTu(loai, chu, lop){
     let pt = document.createElement(loai);
     pt.textContent = chu;
+    pt.className = lop;
     return pt;
 }
 
 function taoThe(bv){
     let the = document.createElement("div");
     the.className = "bai-viet";
+    
+    if (bv.nguoiDang === tenDangNhap || tenDangNhap === "admin"){
+        let nutXoa = taoNut("Xoá", () => {
+            danhSach = danhSach.filter(b => bv.id !== bv.id);
+        });
+        nutXoa.classList.add("btn_xoa");
+        the.append(nutXoa)
+    }
+
     the.append(
-        taoPhanTu("h4",bv.nguoiDang),
-        taoPhanTu("small",bv.nhan),
-        taoPhanTu("p",bv.noiDung)
+        taoPhanTu("h4",bv.nguoiDang,"avatar"),
+        taoPhanTu("small",bv.nhan,"nhan"),
+        taoPhanTu("p",bv.noiDung,"noi_dung"),
     )
 
+
+    if (bv.tepDinhKem){
+        the.append(
+        taoPhanTu("div",bv.tepDinhKem.ten,"tep_dinh_kem")
+    )}
+
     function taoNut(chu, xuLy) {
-        let nut = taoPhanTu("button", chu);
+        let nut = taoPhanTu("button", chu, "btn");
         nut.addEventListener("click", () => {
             xuLy();
             luu();
@@ -96,11 +112,12 @@ function taoThe(bv){
 
     let oBinhLuan = document.createElement("input");
     oBinhLuan.placeholder = "What do you think?";
+    oBinhLuan.className = "o_binh_luan";
 
     the.append(
         document.createElement("br"),
         taoNut("Like (" + bv.like.length + ")", () => {
-                // bấm lần nữa thì bỏ lưu
+
             if (bv.like.includes(tenDangNhap)) {
                 bv.like = bv.like.filter(ten => ten !== tenDangNhap);
             } else {
@@ -109,8 +126,12 @@ function taoThe(bv){
         
         }),
         
+        taoNut("Comment (" + bv.comment.length + ")",() =>{
+
+        }),
+
         taoNut("Share (" + bv.share.length + ")", () => {
-                // bấm lần nữa thì bỏ lưu
+
             if (bv.share.includes(tenDangNhap)) {
                 bv.share = bv.share.filter(ten => ten !== tenDangNhap);
             } else {
@@ -120,23 +141,39 @@ function taoThe(bv){
         }),
         
         taoNut("Save (" + bv.save.length + ")", () => {
-            // bấm lần nữa thì bỏ lưu
+            
             if (bv.save.includes(tenDangNhap)) {
                 bv.save = bv.save.filter(ten => ten !== tenDangNhap);
             } else {
                 bv.save.push(tenDangNhap);
             }
-        })
+        }),
+
+        document.createElement("br"),
+
     );
 
-    bv.comment.forEach(c => the.append(taoPhanTu("p", c.nguoi + ": " + c.noiDung)));
+    bv.comment.forEach(c => {
+        let khung = taoPhanTu("div", "", "binh_luan");
+        khung.append(
+            taoPhanTu("span", c.nguoi, "avatar"),
+            taoPhanTu("span", c.noiDung, "noi_dung_binh_luan")
+        );
 
-    the.append(oBinhLuan, taoNut("Comment (" + bv.comment.length + ")", () => {
+        the.append(khung);
+    });
+
+    let thanhBinhLuan = taoPhanTu("div","", "thanh_binh_luan");
+    let nutGui = taoNut("Gửi", () => {
         let chu = oBinhLuan.value.trim();
         if (chu) bv.comment.push({ nguoi: tenDangNhap, noiDung: chu });
-    }));
+    });
+    nutGui.classList.add("btn_gui");
+    thanhBinhLuan.append(oBinhLuan,nutGui)
+    the.append(document.createElement("br"));
+    the.append(thanhBinhLuan);
 
-    return the
+    return the;
 }
 
 function hienThi(){
@@ -145,3 +182,16 @@ function hienThi(){
 }
 
 hienThi();
+
+let menuAvatar = document.getElementById("menu_avatar");
+
+// bấm avatar: mở hoặc đóng menu
+document.getElementById("nut_avatar").addEventListener("click", () => {
+    menuAvatar.classList.toggle("hien");
+});
+
+// Log out: xóa người dùng hiện tại rồi về trang đăng nhập
+document.getElementById("nut_dang_xuat").addEventListener("click", () => {
+    localStorage.removeItem("nguoiDungHienTai");
+    window.location.href = "login.html";
+});

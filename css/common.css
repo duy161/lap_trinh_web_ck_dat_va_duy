@@ -10,6 +10,9 @@ header{
     position: sticky;
     background-color: #013230;
     color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 nav ul{
     list-style-type: none;
@@ -35,11 +38,12 @@ a{
     justify-content: center;
     align-items: center;
     border-radius: 50%;
-    width: 40px;
-    height: 40px;
+    min-width: 30px;
+    max-width: 30px;
+    height: 30px;
     background-color: white;
     color: #013230;
-    font-size: 12px;
+    font-size: 9px;
     cursor: pointer;
     border: 1px solid#013230;
 }
@@ -48,7 +52,7 @@ main{
     justify-content: center;
     padding-top: 10px;
     background-color: #F3EBDD;
-    height: 100vh;
+    min-height: 100vh;
 }
 #main_inner{
     /* border: 1px solid black; */
@@ -143,16 +147,13 @@ main{
     width: 100%;
     justify-content: space-around;
 }
-#post_cancel{
-    height: 2em;
-}
 #action select{
     width: 200px;
     height: 100%;
     text-align: center;
 }
 #action #post_button{
-    /* width: 100px; */
+    min-width: 55px;
     height: 100%;
     border-radius: 10px;
     background-color: #013230;
@@ -191,6 +192,8 @@ main{
     width: 25px;
 }
 
+
+
 /* dành cho js */
 .bai-viet{
     background-color: white;
@@ -200,4 +203,92 @@ main{
 .bai-viet button{
     border-radius: 10px;
     padding: 5px;
+}
+.nhan{
+    font-size: 9px;
+    border: 1px solid black;
+    padding: 2px;
+}
+.noi_dung{
+    margin-top: 10px;
+    font-size: 14px;
+}
+.btn{
+    background-color: white;
+    border: 1px solid gray;
+    margin-right: 5px;
+}
+.btn:hover{
+    background-color: gray;
+}
+.binh_luan{
+    border: 1px solid black;
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 20px;
+    /* background-color: #F3EBDD; */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.o_binh_luan{
+    width: 90%;
+    height: 2em;
+    border: 0;
+}
+.thanh_binh_luan{
+    border: 1px solid black;
+    padding: 5px;
+    display: flex;
+}
+.btn_xoa{
+    background-color: red;
+    color: white;
+    border: 0;
+    display: block;
+    margin-left: auto;
+}
+.btn_gui{
+    margin-left: auto;
+    background-color: #013230;
+    color: white;
+}
+.btn_gui:hover{
+    background-color: #16a34a;
+}
+
+.khung-avatar {
+    position: relative;      /* làm mốc cho menu */
+}
+
+#nut_avatar {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+#menu_avatar {
+    display: none;           
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 140px;
+    flex-direction: column;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px;
+    gap: 8px;
+}
+
+#menu_avatar.hien {
+    display: flex;
+}
+
+#menu_avatar a {
+    color: #013230;
+    text-align: center;
+    border: 1px solid black;
+    font-size: 13px;
 }
