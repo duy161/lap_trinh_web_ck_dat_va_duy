@@ -3,13 +3,14 @@ let tenDangNhap = localStorage.getItem("nguoiDungHienTai");
 
 if (tenDangNhap){
     let anhDaiDien = document.querySelectorAll(".avatar");
-    
+
     anhDaiDien.forEach(function(element) {
         element.textContent = tenDangNhap;
     });
 }
-else{
-    window.location.href = "login.html";
+else {
+    tenDangNhap = "Guest";
+    document.getElementById("create_new_post").style.display = "none";
 }
 
 let khungTao = document.getElementById("create_new_post");
@@ -79,7 +80,7 @@ function taoPhanTu(loai, chu, lop){
 function taoThe(bv){
     let the = document.createElement("div");
     the.className = "bai-viet";
-    
+
     if (bv.nguoiDang === tenDangNhap || tenDangNhap === "admin"){
         let nutXoa = taoNut("Xoá", () => {
             danhSach = danhSach.filter(b => b.id !== bv.id);
@@ -87,7 +88,7 @@ function taoThe(bv){
         nutXoa.classList.add("btn_xoa");
         the.append(nutXoa)
     }
-    
+
     the.append(
         taoPhanTu("h4",bv.nguoiDang,"avatar"),
         taoPhanTu("small",bv.nhan,"nhan"),
@@ -125,9 +126,9 @@ function taoThe(bv){
             } else {
                 bv.like.push(tenDangNhap);
             }
-        
+
         }),
-        
+
         taoNut("Comment (" + bv.comment.length + ")",() =>{
 
         }),
@@ -139,11 +140,11 @@ function taoThe(bv){
             } else {
                 bv.share.push(tenDangNhap);
             }
-        
+
         }),
-        
+
         taoNut("Save (" + bv.save.length + ")", () => {
-            
+
             if (bv.save.includes(tenDangNhap)) {
                 bv.save = bv.save.filter(ten => ten !== tenDangNhap);
             } else {
@@ -184,6 +185,13 @@ function taoThe(bv){
 function hienThi(){
     vungBaiViet.innerHTML = "";
     danhSach.forEach(bv => vungBaiViet.append(taoThe(bv)))
+    
+    if (tenDangNhap === "Guest"){
+        let ds_cac_nut = document.querySelectorAll(".btn");
+        for (let i = 0; i < ds_cac_nut.length; i++){
+            ds_cac_nut[i].disabled = true;
+        }
+    }
 }
 
 hienThi();
