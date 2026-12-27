@@ -5,6 +5,7 @@ const danhSachNguoiDung = [
     {ten: "user2", mk: "123"},
     {ten: "user3", mk: "123"},
 ]
+localStorage.setItem("danhSachNguoiDung", danhSachNguoiDung);
 
 const dangNhap = document.getElementById("log_in");
 

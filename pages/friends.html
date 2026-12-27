@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
     <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/friends.css">
 </head>
 <body>
     <header>
@@ -18,19 +19,29 @@
                 <li><a href="resources.html">Resources & Saved</a></li>
             </ul>
         </nav>
-        <a href="#">
-            <!-- avatar -->
-             <h4 class="avatar"></h4>
-        </a>
+        <div class="khung-avatar">
+            <button type="button" id="nut_avatar">
+                <span class="avatar"></span>
+            </button>
+            <div id="menu_avatar">
+                <a href="profile.html">Profile</a>
+                <button type="button" id="nut_dang_xuat">Log out</button>
+            </div>
+        </div>
     </header>
     <main>
-        <section id="friend_list">
-            
-        </section>
+        <div id="main_inner">
+            <h3>Bạn bè</h3>
+            <div id="ds_ban_be"></div>
+            <h3>Gợi ý kết bạn</h3>
+            <div id="ds_goi_y"></div>
+        </div>
     </main>
 
     <!-- file js này để lấy tên người dùng trong avatar-->
-    <script type="text/javascript" src="../js/common.js"></script>
+    <!-- <script type="text/javascript" src="../js/common.js"></script> -->
+    <script type="text/javascript" src="../js/friends.js"></script>
+
     
 </body>
 </html>

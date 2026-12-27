@@ -1,0 +1,20 @@
+#main_inner{
+    min-width: 500px;
+    background-color: white;
+}
+#ds_goi_y{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.moi_nguoi{
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 1px solid black;
+    padding: 5px
+}
+.moi_nguoi span{
+    width: 80%;
+    /* border-right: 1px solid black; */
+}
