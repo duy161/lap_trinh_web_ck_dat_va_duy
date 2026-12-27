@@ -4,8 +4,8 @@
 body {
   margin: 0;
   min-height: 100vh;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
   background-color: #F3EBDD;
 }
 #khung{
@@ -31,6 +31,17 @@ form{
     flex-direction: column;
     gap: 10px;
 }
+form label{
+    text-align: center;
+}
+
+a{
+    font-size: 14px;
+    display: block;
+    text-align: right;
+    color: gray;
+    /* margin-top: 5px; */
+}
 input{
     height: 30px;
     border: 1px solid #8f959e;
@@ -38,7 +49,7 @@ input{
     border-radius: 10px;
     line-height: 1.5;
 }
-#log_in{
+#log_in, #btn_create_new_account{
     height: 3em;
     background-color: #013230;
     color: white;
@@ -46,7 +57,7 @@ input{
     border: 0;
     cursor: pointer;
 }
-#log_in:hover{
+#log_in:hover, #btn_create_new_account:hover{
     background-color: #16a34a;
 }
 #thong_bao{

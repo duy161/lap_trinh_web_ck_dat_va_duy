@@ -292,3 +292,9 @@ main{
     border: 1px solid black;
     font-size: 13px;
 }
+a.tep_dinh_kem {
+    color: #013230;
+    text-decoration: underline;
+    margin: 5px 0;
+    font-size: 14px;
+}

@@ -32,7 +32,7 @@ function xoaO(){
 oNoiDung.addEventListener("click", () => khungTao.classList.add("expanded"));
 nutHuy.addEventListener("click",xoaO);
 
-nutDang.addEventListener("click", ()=>{
+nutDang.addEventListener("click", async ()=>{
     let noiDung = oNoiDung.value.trim();
     let tep = oTep.files[0];
 
@@ -50,7 +50,7 @@ nutDang.addEventListener("click", ()=>{
         nguoiDang: tenDangNhap,
         nhan: oNhan.value,
         noiDung: noiDung,
-        tepDinhKem: tep ? { ten: tep.name } : null,
+        tepDinhKem: tep ? { ten: tep.name, noiDung: await tep.text() } : null,
         like: [],
         comment: [],
         share: [],
@@ -82,23 +82,25 @@ function taoThe(bv){
     
     if (bv.nguoiDang === tenDangNhap || tenDangNhap === "admin"){
         let nutXoa = taoNut("Xoá", () => {
-            danhSach = danhSach.filter(b => bv.id !== bv.id);
+            danhSach = danhSach.filter(b => b.id !== bv.id);
         });
         nutXoa.classList.add("btn_xoa");
         the.append(nutXoa)
     }
-
+    
     the.append(
         taoPhanTu("h4",bv.nguoiDang,"avatar"),
         taoPhanTu("small",bv.nhan,"nhan"),
         taoPhanTu("p",bv.noiDung,"noi_dung"),
     )
 
-
     if (bv.tepDinhKem){
-        the.append(
-        taoPhanTu("div",bv.tepDinhKem.ten,"tep_dinh_kem")
-    )}
+        let lienKet = taoPhanTu("a", bv.tepDinhKem.ten, "tep_dinh_kem");
+        let blob = new Blob([bv.tepDinhKem.noiDung || ""], { type: "text/plain;charset=utf-8" });
+        lienKet.href = URL.createObjectURL(blob);
+        lienKet.target = "_blank";
+        the.append(lienKet);
+    }
 
     function taoNut(chu, xuLy) {
         let nut = taoPhanTu("button", chu, "btn");
