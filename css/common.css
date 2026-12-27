@@ -1,6 +1,9 @@
 *{
     margin: 0;
 }
+br{
+    height: 1px;
+}
 header{
     display: flex;
     justify-content: space-between;
@@ -221,12 +224,11 @@ main{
 .btn:hover{
     background-color: gray;
 }
-.binh_luan{
+/* .binh_luan{
     border: 1px solid black;
     margin: 5px 0;
     padding: 10px;
     border-radius: 20px;
-    /* background-color: #F3EBDD; */
     display: flex;
     align-items: center;
     gap: 10px;
@@ -241,6 +243,56 @@ main{
     padding: 5px;
     display: flex;
 }
+.noi_dung_binh_luan{
+    font-size: 13px;
+} */
+ .binh_luan {
+    display: flex;
+    align-items: flex-start;   /* avatar nằm trên cùng */
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.noi_dung_binh_luan {
+    background-color: #F3EBDD;
+    padding: 7px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    min-width: 0;
+    overflow-wrap: anywhere;   /* chữ dài tự xuống dòng */
+}
+
+.thanh_binh_luan {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 4px 4px 4px 14px;
+    border: 1px solid #ccc;
+    border-radius: 24px;
+}
+
+.o_binh_luan {
+    flex: 1;                   /* chiếm hết chỗ còn lại */
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    height: 32px;
+}
+
+.thanh_binh_luan .btn_gui {
+    margin: 0;
+    padding: 7px 18px;
+    border: 0;
+    border-radius: 20px;
+    background-color: #013230;
+    color: white;
+    cursor: pointer;
+}
+
+.thanh_binh_luan .btn_gui:hover {
+    background-color: #16a34a;
+}
 .btn_xoa{
     background-color: red;
     color: white;
@@ -248,17 +300,8 @@ main{
     display: block;
     margin-left: auto;
 }
-.btn_gui{
-    margin-left: auto;
-    background-color: #013230;
-    color: white;
-}
-.btn_gui:hover{
-    background-color: #16a34a;
-}
-
 .khung-avatar {
-    position: relative;      /* làm mốc cho menu */
+    position: relative;
 }
 
 #nut_avatar {
@@ -295,6 +338,7 @@ main{
 a.tep_dinh_kem {
     color: #013230;
     text-decoration: underline;
+    display: block;
     margin: 5px 0;
     font-size: 14px;
 }

@@ -62,5 +62,5 @@ document.getElementById("nut_avatar").addEventListener("click", () => {
 // Log out: xóa người dùng hiện tại rồi về trang đăng nhập
 document.getElementById("nut_dang_xuat").addEventListener("click", () => {
     localStorage.removeItem("nguoiDungHienTai");
-    window.location.href = "login.html";
+    window.location.href = "../login.html";
 });
