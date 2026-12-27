@@ -7,10 +7,16 @@
     flex-direction: column;
     gap: 10px;
 }
-
+.btn{
+    background-color: #013230;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
 .moi_nguoi{
     display: flex;
     justify-content: space-around;
+    align-items: center;
     border-bottom: 1px solid black;
     padding: 5px
 }

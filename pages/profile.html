@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/profile.css">
+</head>
+<body>
+    <header>
+        <div id="logo">DND</div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="friends.html">Friends</a></li>
+                <li><a href="resources.html">Resources & Saved</a></li>
+                <li id="admin_link" hidden><a href="admin.html">Admin</a></li>
+            </ul>
+        </nav>
+        <div class="khung-avatar">
+            <button type="button" id="nut_avatar"><span class="avatar"></span></button>
+            <div id="menu_avatar">
+                <a href="profile.html">Profile</a>
+                <button type="button" id="nut_dang_xuat">Log out</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div id="main_inner">
+            <section class="o_profile">
+                <h2 id="ten_tai_khoan"></h2>
+                <form id="form_ho_so">
+                    <label for="ho_ten">Họ tên</label>
+                    <input type="text" id="ho_ten">
+                    <label for="email">Email</label>
+                    <input type="email" id="email">
+                    <label for="gioi_thieu">Giới thiệu</label>
+                    <textarea id="gioi_thieu" rows="3"></textarea>
+                    <button type="submit">Lưu thay đổi</button>
+                </form>
+            </section>
+
+            <section class="o_profile">
+                <h3>Thống kê</h3>
+                <table>
+                    <tr><th>Bài thảo luận</th><td id="so_bai"></td></tr>
+                    <tr><th>Tài liệu đã chia sẻ</th><td id="so_tai_lieu"></td></tr>
+                    <tr><th>Nội dung đã lưu</th><td id="so_da_luu"></td></tr>
+                    <tr><th>Lượt thích nhận được</th><td id="so_like"></td></tr>
+                    <tr><th>Bạn bè</th><td id="so_ban"></td></tr>
+                </table>
+            </section>
+
+            <section class="o_profile">
+                <h3>Bài của tôi</h3>
+                <ul id="bai_cua_toi"></ul>
+            </section>
+        </div>
+    </main>
+
+    <script src="../js/profile.js"></script>
+</body>
+</html>

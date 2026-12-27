@@ -1,10 +1,16 @@
 let toi = localStorage.getItem("nguoiDungHienTai");
 if (!toi) window.location.href = "../login.html";
+let danhSachNguoiDung = JSON.parse(localStorage.getItem("danhSachNguoiDung")) || [];
+
 
 document.querySelectorAll(".avatar").forEach(a => a.textContent = toi);
 
 // Danh sách tài khoản mẫu
-let tatCa = ["user1", "user2", "user3"];
+let tatCa = [];
+for (let i = 0; i < danhSachNguoiDung.length; i++){
+    tatCa.push(danhSachNguoiDung[i].ten)
+};
+
 let banBe = JSON.parse(localStorage.getItem("banBe")) || {};
 
 function laBan(ten) {
@@ -45,7 +51,7 @@ function hienThi() {
     dsBan.innerHTML = "";
     dsGoiY.innerHTML = "";
 
-    tatCa.filter(ten => ten !== toi).forEach(ten => {
+    tatCa.filter(ten => (ten !== toi && ten !== "admin")).forEach(ten => {
         (laBan(ten) ? dsBan : dsGoiY).append(taoDong(ten));
     });
 }

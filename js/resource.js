@@ -152,3 +152,17 @@ oDanhMuc.addEventListener("change", hienThi);
 oSapXep.addEventListener("change", hienThi);
 
 hienThi();
+
+
+let menuAvatar = document.getElementById("menu_avatar");
+
+// bấm avatar: mở hoặc đóng menu
+document.getElementById("nut_avatar").addEventListener("click", () => {
+    menuAvatar.classList.toggle("hien");
+});
+
+// Log out: xóa người dùng hiện tại rồi về trang đăng nhập
+document.getElementById("nut_dang_xuat").addEventListener("click", () => {
+    localStorage.removeItem("nguoiDungHienTai");
+    window.location.href = "login.html";
+});
